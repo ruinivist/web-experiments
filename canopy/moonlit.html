@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moonlit Night Canopy</title>
+  <link rel="stylesheet" href="./shared/canopy.css" />
+  <style>
+    :root {
+      --canopy-fg: #eef4fc;
+      --canopy-bg: #060d24;
+      --canopy-eyebrow: rgba(186, 208, 238, 0.85);
+      --canopy-copy: rgba(226, 236, 248, 0.9);
+      --switcher-bg: rgba(6, 15, 42, 0.54);
+      --switcher-bg-hover: rgba(12, 26, 68, 0.74);
+      --switcher-menu-bg: rgba(5, 12, 34, 0.84);
+      --switcher-border: rgba(196, 220, 255, 0.16);
+    }
+
+    /* Deep midnight-indigo night sky with soft silvery moonlight glow */
+    .sky-backdrop {
+      background:
+        radial-gradient(circle 42vmax at 66% 18%, rgba(164, 200, 245, 0.17) 0%, rgba(92, 136, 204, 0.06) 36%, rgba(10, 20, 48, 0) 70%),
+        linear-gradient(
+          180deg,
+          #030816 0%,
+          #060e26 22%,
+          #0a1739 48%,
+          #10234f 76%,
+          #183164 100%
+        );
+    }
+
+    /* Understated luminous crescent moon in the upper-right open sky */
+    .moon-wrap {
+      position: fixed;
+      top: clamp(2.6rem, 9vh, 5.5rem);
+      left: 65%;
+      width: clamp(38px, 4.2vw, 56px);
+      height: clamp(38px, 4.2vw, 56px);
+      z-index: 0;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 0 18px rgba(196, 224, 255, 0.45));
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body data-theme="moonlit">
+  <div class="sky-backdrop" aria-hidden="true"></div>
+  <canvas id="night-sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
+  <div class="moon-wrap" id="moon-wrap" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40.5 8.5C28.4 10.6 19.2 21.1 19.2 33.8C19.2 47.9 30.6 59.3 44.7 59.3C49.7 59.3 54.4 57.8 58.3 55.3C52.6 56.8 46.2 55.7 41.0 51.9C32.2 45.4 30.4 33.0 36.9 24.2C39.7 20.4 43.7 17.8 48.0 16.5C45.8 13.0 43.3 10.2 40.5 8.5Z" fill="#eef5ff"/>
+    </svg>
+  </div>
+
+  <!-- Back canopy depth planes -->
+  <div class="canopy-stage" aria-hidden="true">
+    <img
+      class="foliage-layer layer-left-back"
+      src="./assets/moonlit/left.webp"
+      alt=""
+      data-depth="0.42"
+      data-sway-x="3.6"
+      data-sway-y="2.0"
+      data-sway-rot="0.5"
+      data-speed="0.48"
+      data-phase="1.9"
+    />
+    <img
+      class="foliage-layer layer-mid-left-back"
+      src="./assets/moonlit/mid-left.webp"
+      alt=""
+      data-depth="0.44"
+      data-sway-x="3.4"
+      data-sway-y="1.8"
+      data-sway-rot="0.5"
+      data-speed="0.5"
+      data-phase="2.4"
+    />
+    <img
+      class="foliage-layer layer-bl-back"
+      src="./assets/moonlit/bottom-left.webp"
+      alt=""
+      data-depth="0.45"
+      data-sway-x="3.4"
+      data-sway-y="1.8"
+      data-sway-rot="0.5"
+      data-speed="0.5"
+      data-phase="2.8"
+    />
+    <img
+      class="foliage-layer layer-tr-back"
+      src="./assets/moonlit/top-right.webp"
+      alt=""
+      data-depth="0.42"
+      data-sway-x="3.5"
+      data-sway-y="2.0"
+      data-sway-rot="0.55"
+      data-speed="0.52"
+      data-phase="3.1"
+    />
+  </div>
+
+  <!-- Main foreground unified left tree and scale-matched top-right tree -->
+  <div class="canopy-stage" style="z-index: 4;" aria-hidden="true">
+    <img
+      class="foliage-layer layer-left-main"
+      src="./assets/moonlit/left.webp"
+      alt=""
+      data-depth="1.05"
+      data-sway-x="5.6"
+      data-sway-y="3.0"
+      data-sway-rot="0.8"
+      data-speed="0.68"
+      data-phase="0.0"
+    />
+    <img
+      class="foliage-layer layer-mid-left-main"
+      src="./assets/moonlit/mid-left.webp"
+      alt=""
+      data-depth="0.98"
+      data-sway-x="4.8"
+      data-sway-y="2.4"
+      data-sway-rot="0.72"
+      data-speed="0.65"
+      data-phase="0.9"
+    />
+    <img
+      class="foliage-layer layer-bl-main"
+      src="./assets/moonlit/bottom-left.webp"
+      alt=""
+      data-depth="1.1"
+      data-sway-x="5.2"
+      data-sway-y="2.6"
+      data-sway-rot="0.8"
+      data-speed="0.72"
+      data-phase="1.1"
+    />
+    <img
+      class="foliage-layer layer-tr-main"
+      src="./assets/moonlit/top-right.webp"
+      alt=""
+      data-depth="1.05"
+      data-sway-x="5.4"
+      data-sway-y="3.0"
+      data-sway-rot="0.9"
+      data-speed="0.72"
+      data-phase="2.1"
+    />
+  </div>
+
+  <!-- Locked text stage designed cleanly in the open sky without foliage overlap -->
+  <main class="content-stage">
+    <section class="content-box" id="content-box" aria-label="Main content">
+      <span class="eyebrow">Moonlit Night Viewport</span>
+      <h1>A quiet corner under a moonlit sky.</h1>
+      <p>
+        This open expanse of midnight sky is reserved for your writing—just a few
+        focused sentences resting beneath the moonlit canopy with no scrolling or
+        visual clutter.
+      </p>
+      <p>
+        Silver-lit branches and leaves drift gently at different depths,
+        responding softly to a slow breeze and subtle pointer movement.
+      </p>
+    </section>
+  </main>
+
+  <script src="./shared/canopy.js"></script>
+  <script>
+    (function () {
+      const moonWrap = document.getElementById("moon-wrap");
+      const rand = Canopy.rand(902107);
+      const stars = [];
+      for (let i = 0; i < 115; i++) {
+        stars.push({
+          x: rand(),
+          y: rand() * 0.88,
+          r: rand() < 0.82 ? (0.65 + rand() * 0.7) : (1.35 + rand() * 0.65),
+          baseA: 0.22 + rand() * 0.62,
+          twinkleSpeed: 0.6 + rand() * 1.6,
+          twinklePhase: rand() * Math.PI * 2,
+          tint: rand() < 0.7 ? "225,238,255" : "255,248,232"
+        });
+      }
+
+      const motes = [];
+      for (let i = 0; i < 9; i++) {
+        motes.push({
+          x: 0.08 + rand() * 0.44,
+          y: 0.14 + rand() * 0.76,
+          r: 1.4 + rand() * 1.3,
+          speedX: 0.14 + rand() * 0.16,
+          speedY: 0.18 + rand() * 0.18,
+          phase: rand() * Math.PI * 2,
+          ampX: 16 + rand() * 20,
+          ampY: 12 + rand() * 18
+        });
+      }
+
+      function drawNightSky(sctx, vw, vh, t, mx, my) {
+        sctx.clearRect(0, 0, vw, vh);
+
+        const starShiftX = -mx * 2.2;
+        const starShiftY = -my * 1.4;
+
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          const tw = 0.68 + 0.32 * Math.sin(t * st.twinkleSpeed + st.twinklePhase);
+          const alpha = st.baseA * tw;
+          sctx.fillStyle = "rgba(" + st.tint + "," + alpha.toFixed(3) + ")";
+          sctx.beginPath();
+          sctx.arc(st.x * vw + starShiftX, st.y * vh + starShiftY, st.r, 0, Math.PI * 2);
+          sctx.fill();
+        }
+
+        // Subtle warm-ivory drifting night motes near the canopy edge
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          const mxp = m.x * vw + Math.sin(t * m.speedX + m.phase) * m.ampX - mx * 6;
+          const myp = m.y * vh + Math.cos(t * m.speedY + m.phase * 1.3) * m.ampY - my * 4;
+          const glow = 0.18 + 0.34 * (0.5 + 0.5 * Math.sin(t * 1.1 + m.phase * 2));
+          const grad = sctx.createRadialGradient(mxp, myp, 0, mxp, myp, m.r * 4.5);
+          grad.addColorStop(0, "rgba(245, 244, 214, " + glow.toFixed(3) + ")");
+          grad.addColorStop(1, "rgba(245, 244, 214, 0)");
+          sctx.fillStyle = grad;
+          sctx.beginPath();
+          sctx.arc(mxp, myp, m.r * 4.5, 0, Math.PI * 2);
+          sctx.fill();
+        }
+
+        if (moonWrap) {
+          moonWrap.style.transform =
+            "translate3d(" + (-mx * 3.5).toFixed(2) + "px, " + (-my * 2.2).toFixed(2) + "px, 0)";
+        }
+      }
+
+      Canopy.mountCanvas("night-sky-canvas", drawNightSky, function () {
+        if (moonWrap) moonWrap.style.transform = "";
+      });
+    })();
+  </script>
+  <script src="./shared/switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Sky Canopy</title>
+  <link rel="stylesheet" href="./shared/canopy.css" />
+  <style>
+    :root {
+      --canopy-fg: #f6f9ff;
+      --canopy-bg: #132994;
+      --switcher-bg: rgba(11, 30, 118, 0.42);
+      --switcher-bg-hover: rgba(15, 41, 142, 0.62);
+      --switcher-menu-bg: rgba(9, 25, 96, 0.78);
+      --switcher-border: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Rich summer sky gradient sampled directly from the reference artwork */
+    .sky-backdrop {
+      background:
+        radial-gradient(ellipse 72% 58% at 76% 64%, rgba(126, 182, 255, 0.14) 0%, rgba(126, 182, 255, 0) 68%),
+        linear-gradient(
+          180deg,
+          #091c82 0%,
+          #0d228b 18%,
+          #163099 42%,
+          #2547a7 68%,
+          #3663b4 88%,
+          #4778c2 100%
+        );
+    }
+  </style>
+</head>
+<body data-theme="summer">
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <!-- Back canopy depth planes -->
+  <div class="canopy-stage" aria-hidden="true">
+    <img
+      class="foliage-layer layer-left-back"
+      src="./assets/summer/left.webp"
+      alt=""
+      data-depth="0.42"
+      data-sway-x="3.6"
+      data-sway-y="2.0"
+      data-sway-rot="0.5"
+      data-speed="0.48"
+      data-phase="1.9"
+    />
+    <img
+      class="foliage-layer layer-mid-left-back"
+      src="./assets/summer/mid-left.webp"
+      alt=""
+      data-depth="0.44"
+      data-sway-x="3.4"
+      data-sway-y="1.8"
+      data-sway-rot="0.5"
+      data-speed="0.5"
+      data-phase="2.4"
+    />
+    <img
+      class="foliage-layer layer-bl-back"
+      src="./assets/summer/bottom-left.webp"
+      alt=""
+      data-depth="0.45"
+      data-sway-x="3.4"
+      data-sway-y="1.8"
+      data-sway-rot="0.5"
+      data-speed="0.5"
+      data-phase="2.8"
+    />
+    <img
+      class="foliage-layer layer-tr-back"
+      src="./assets/summer/top-right.webp"
+      alt=""
+      data-depth="0.42"
+      data-sway-x="3.5"
+      data-sway-y="2.0"
+      data-sway-rot="0.55"
+      data-speed="0.52"
+      data-phase="3.1"
+    />
+  </div>
+
+  <!-- Main foreground unified left tree and scale-matched top-right tree -->
+  <div class="canopy-stage" style="z-index: 4;" aria-hidden="true">
+    <img
+      class="foliage-layer layer-left-main"
+      src="./assets/summer/left.webp"
+      alt=""
+      data-depth="1.05"
+      data-sway-x="5.6"
+      data-sway-y="3.0"
+      data-sway-rot="0.8"
+      data-speed="0.68"
+      data-phase="0.0"
+    />
+    <img
+      class="foliage-layer layer-mid-left-main"
+      src="./assets/summer/mid-left.webp"
+      alt=""
+      data-depth="0.98"
+      data-sway-x="4.8"
+      data-sway-y="2.4"
+      data-sway-rot="0.72"
+      data-speed="0.65"
+      data-phase="0.9"
+    />
+    <img
+      class="foliage-layer layer-bl-main"
+      src="./assets/summer/bottom-left.webp"
+      alt=""
+      data-depth="1.1"
+      data-sway-x="5.2"
+      data-sway-y="2.6"
+      data-sway-rot="0.8"
+      data-speed="0.72"
+      data-phase="1.1"
+    />
+    <img
+      class="foliage-layer layer-tr-main"
+      src="./assets/summer/top-right.webp"
+      alt=""
+      data-depth="1.05"
+      data-sway-x="5.4"
+      data-sway-y="3.0"
+      data-sway-rot="0.9"
+      data-speed="0.72"
+      data-phase="2.1"
+    />
+  </div>
+
+  <!-- Locked text stage designed cleanly in the open sky without foliage overlap -->
+  <main class="content-stage">
+    <section class="content-box" id="content-box" aria-label="Main content">
+      <span class="eyebrow">Summer Sky Viewport</span>
+      <h1>A quiet corner under a summer sky.</h1>
+      <p>
+        This open expanse of blue is reserved for your writing—just a few
+        focused sentences resting beneath the sunlit canopy with no scrolling or
+        visual clutter.
+      </p>
+      <p>
+        Layered branches and foreground leaves drift gently at different depths,
+        responding softly to a slow breeze and subtle pointer movement.
+      </p>
+    </section>
+  </main>
+
+  <script src="./shared/canopy.js"></script>
+  <script src="./shared/switcher.js"></script>
+</body>
+</html>

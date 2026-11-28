@@ -1,0 +1,49 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Dependencies & caches
+node_modules/
+.pnpm-store/
+.cache/
+.tmp/
+tmp/
+
+# Build outputs
+dist/
+build/
+.vite/
+.next/
+.astro/
+*.tsbuildinfo
+
+# Logs & runtime files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Test & coverage outputs
+coverage/
+.nyc_output/
+playwright-report/
+test-results/

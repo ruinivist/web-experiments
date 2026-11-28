@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snow Canopy</title>
+  <link rel="stylesheet" href="./shared/canopy.css" />
+  <style>
+    :root {
+      --canopy-fg: #eef4fc;
+      --canopy-bg: #08122b;
+      --canopy-eyebrow: rgba(196, 216, 244, 0.86);
+      --canopy-copy: rgba(228, 238, 250, 0.91);
+      --switcher-bg: rgba(8, 18, 48, 0.54);
+      --switcher-bg-hover: rgba(14, 32, 78, 0.74);
+      --switcher-menu-bg: rgba(7, 15, 40, 0.84);
+      --switcher-border: rgba(204, 226, 255, 0.18);
+    }
+
+    /* Crisp winter-indigo sky with cool frost-lit atmospheric haze */
+    .sky-backdrop {
+      background:
+        radial-gradient(ellipse 68% 54% at 72% 24%, rgba(168, 206, 250, 0.14) 0%, rgba(110, 152, 214, 0.05) 42%, rgba(10, 20, 48, 0) 72%),
+        linear-gradient(
+          180deg,
+          #050c20 0%,
+          #091432 22%,
+          #0f2049 48%,
+          #162d61 76%,
+          #1e3a76 100%
+        );
+    }
+  </style>
+</head>
+<body data-theme="snow">
+  <div class="sky-backdrop" aria-hidden="true"></div>
+  <canvas id="snow-sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Back canopy depth planes -->
+  <div class="canopy-stage" aria-hidden="true">
+    <img
+      class="foliage-layer layer-left-back"
+      src="./assets/snow/left.webp"
+      alt=""
+      data-depth="0.42"
+      data-sway-x="3.6"
+      data-sway-y="2.0"
+      data-sway-rot="0.5"
+      data-speed="0.48"
+      data-phase="1.9"
+    />
+    <img
+      class="foliage-layer layer-mid-left-back"
+      src="./assets/snow/mid-left.webp"
+      alt=""
+      data-depth="0.44"
+      data-sway-x="3.4"
+      data-sway-y="1.8"
+      data-sway-rot="0.5"
+      data-speed="0.5"
+      data-phase="2.4"
+    />
+    <img
+      class="foliage-layer layer-bl-back"
+      src="./assets/snow/bottom-left.webp"
+      alt=""
+      data-depth="0.45"
+      data-sway-x="3.4"
+      data-sway-y="1.8"
+      data-sway-rot="0.5"
+      data-speed="0.5"
+      data-phase="2.8"
+    />
+    <img
+      class="foliage-layer layer-tr-back"
+      src="./assets/snow/top-right.webp"
+      alt=""
+      data-depth="0.42"
+      data-sway-x="3.5"
+      data-sway-y="2.0"
+      data-sway-rot="0.55"
+      data-speed="0.52"
+      data-phase="3.1"
+    />
+  </div>
+
+  <!-- Main foreground unified left tree and scale-matched top-right tree -->
+  <div class="canopy-stage" style="z-index: 4;" aria-hidden="true">
+    <img
+      class="foliage-layer layer-left-main"
+      src="./assets/snow/left.webp"
+      alt=""
+      data-depth="1.05"
+      data-sway-x="5.6"
+      data-sway-y="3.0"
+      data-sway-rot="0.8"
+      data-speed="0.68"
+      data-phase="0.0"
+    />
+    <img
+      class="foliage-layer layer-mid-left-main"
+      src="./assets/snow/mid-left.webp"
+      alt=""
+      data-depth="0.98"
+      data-sway-x="4.8"
+      data-sway-y="2.4"
+      data-sway-rot="0.72"
+      data-speed="0.65"
+      data-phase="0.9"
+    />
+    <img
+      class="foliage-layer layer-bl-main"
+      src="./assets/snow/bottom-left.webp"
+      alt=""
+      data-depth="1.1"
+      data-sway-x="5.2"
+      data-sway-y="2.6"
+      data-sway-rot="0.8"
+      data-speed="0.72"
+      data-phase="1.1"
+    />
+    <img
+      class="foliage-layer layer-tr-main"
+      src="./assets/snow/top-right.webp"
+      alt=""
+      data-depth="1.05"
+      data-sway-x="5.4"
+      data-sway-y="3.0"
+      data-sway-rot="0.9"
+      data-speed="0.72"
+      data-phase="2.1"
+    />
+  </div>
+
+  <!-- Locked text stage designed cleanly in the open sky without foliage overlap -->
+  <main class="content-stage">
+    <section class="content-box" id="content-box" aria-label="Main content">
+      <span class="eyebrow">Snow Canopy Viewport</span>
+      <h1>A quiet corner in falling snow.</h1>
+      <p>
+        This open expanse of winter sky is reserved for your writing—just a few
+        focused sentences resting beneath the snow-dusted canopy with no
+        scrolling or visual clutter.
+      </p>
+      <p>
+        Frost-tipped branches and drifting flurries move gently at different
+        depths, responding softly to a slow breeze and subtle pointer movement.
+      </p>
+    </section>
+  </main>
+
+  <script src="./shared/canopy.js"></script>
+  <script>
+    (function () {
+      const rand = Canopy.rand(417309);
+      const flakes = [];
+      for (let i = 0; i < 48; i++) {
+        const depth = 0.35 + rand() * 0.85;
+        flakes.push({
+          x: rand(),
+          y: rand(),
+          r: 0.9 + depth * 1.4,
+          fallSpeed: 0.018 + depth * 0.032,
+          driftAmp: 10 + depth * 18,
+          driftFreq: 0.35 + rand() * 0.45,
+          phase: rand() * Math.PI * 2,
+          alpha: 0.22 + depth * 0.44,
+          depth
+        });
+      }
+
+      function drawSnowSky(sctx, vw, vh, t, mx, my) {
+        sctx.clearRect(0, 0, vw, vh);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          const px = ((f.x * vw + Math.sin(t * f.driftFreq + f.phase) * f.driftAmp - mx * 7 * f.depth) % vw + vw) % vw;
+          const py = ((f.y + t * f.fallSpeed) % 1) * vh - my * 4 * f.depth;
+          sctx.fillStyle = "rgba(232, 242, 255, " + f.alpha.toFixed(3) + ")";
+          sctx.beginPath();
+          sctx.arc(px, py, f.r, 0, Math.PI * 2);
+          sctx.fill();
+        }
+      }
+
+      Canopy.mountCanvas("snow-sky-canvas", drawSnowSky);
+    })();
+  </script>
+  <script src="./shared/switcher.js"></script>
+</body>
+</html>
