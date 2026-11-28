@@ -1,6 +1,6 @@
 # Canopy UI Experiments
 
-Four parallax canopy viewports served by a zero-dependency local HTTP server (`server.js`), with a floating top-right scene switcher dropdown.
+Four parallax canopy viewports with unified optical LOD and leaf-tip wind controls, served by a zero-dependency local HTTP server (`server.js`), with a floating top-right scene switcher dropdown.
 
 ## Run
 
@@ -26,7 +26,11 @@ Default URL: `http://127.0.0.1:4173` (override with `make run PORT=3000`, `PORT=
 ## Structure
 
 - `summer.html`, `overcast.html`, `moonlit.html`, `snow.html` — Scene pages
-- `shared/canopy.css` — Shared foliage framing, content stage, and floating switcher styles
-- `shared/canopy.js` — Shared breeze & pointer parallax loop (`window.Canopy`)
+- `shared/canopy.css` — Shared layout, content stage, bottom sliders, and top-right switcher styles
+- `shared/canopy.js` — Shared WebGL2 3-tier optical LOD & leaf-tip wind compositor (with 2D fallback), bottom sliders (`Wind` 60% / `LOD` 30%), and `window.Canopy`
 - `shared/switcher.js` — Floating top-right theme selector (`CANOPY_THEMES`)
 - `assets/<theme>/` — Extracted WebP foliage layers
+
+## Notes
+
+- Overcast rain idea: keep only the subtle diagonal rain-sheen streaks (56 streaks, `-0.24` slope, soft linear gradient `rgba(216, 234, 252, 0.055–0.14)`) strictly on `overcast.html`, nothing else.

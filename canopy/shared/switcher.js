@@ -5,7 +5,7 @@
       label: "Summer Sky",
       subtitle: "Sunlit azure",
       route: "/summer",
-      file: "./summer.html",
+      file: "summer.html",
       swatch: "linear-gradient(135deg, #0d228b 0%, #4778c2 100%)",
       glow: "rgba(110, 174, 255, 0.55)"
     },
@@ -14,7 +14,7 @@
       label: "Overcast Storm",
       subtitle: "Muted pre-storm",
       route: "/overcast",
-      file: "./overcast.html",
+      file: "overcast.html",
       swatch: "linear-gradient(135deg, #071a38 0%, #2f6196 100%)",
       glow: "rgba(82, 144, 210, 0.5)"
     },
@@ -23,7 +23,7 @@
       label: "Moonlit Night",
       subtitle: "Starlit indigo",
       route: "/moonlit",
-      file: "./moonlit.html",
+      file: "moonlit.html",
       swatch: "linear-gradient(135deg, #040a1d 0%, #274888 100%)",
       glow: "rgba(176, 208, 255, 0.5)"
     },
@@ -32,26 +32,28 @@
       label: "Snow",
       subtitle: "Frosted winter",
       route: "/snow",
-      file: "./snow.html",
+      file: "snow.html",
       swatch: "linear-gradient(135deg, #0a1836 0%, #8fb8e6 100%)",
       glow: "rgba(216, 236, 255, 0.55)"
     }
   ];
 
   function resolveActiveId() {
+    const cleanPath = window.location.pathname.replace(/\/+$/, "").replace(/\.html$/, "");
+    const pathMatch = CANOPY_THEMES.find((t) => cleanPath === t.route || cleanPath.endsWith("/" + t.id));
+    if (pathMatch) return pathMatch.id;
+
     const bodyTheme = document.body && document.body.dataset.theme;
     if (bodyTheme && CANOPY_THEMES.some((t) => t.id === bodyTheme)) {
       return bodyTheme;
     }
-    const cleanPath = window.location.pathname.replace(/\/+$/, "").replace(/\.html$/, "");
-    const match = CANOPY_THEMES.find((t) => cleanPath.endsWith("/" + t.id) || cleanPath === t.route);
-    return match ? match.id : CANOPY_THEMES[0].id;
+    return CANOPY_THEMES[0].id;
   }
 
   function resolveHref(theme) {
     const isFileMode =
       window.location.protocol === "file:" || window.location.pathname.endsWith(".html");
-    return isFileMode ? theme.file : theme.route;
+    return isFileMode ? "./" + theme.file : theme.route;
   }
 
   function createSvg(paths, className) {

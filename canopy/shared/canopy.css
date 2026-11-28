@@ -16,6 +16,14 @@
   --switcher-border-hover: rgba(255, 255, 255, 0.3);
   --switcher-item-hover: rgba(255, 255, 255, 0.1);
   --switcher-item-active: rgba(255, 255, 255, 0.14);
+  --copy-filter: blur(0px);
+  --copy-opacity: 1;
+  --copy-shadow: none;
+  --focus-transition: 450ms ease;
+}
+
+body.is-scrubbing {
+  --focus-transition: 0ms;
 }
 
 html, body {
@@ -47,104 +55,25 @@ html, body {
   display: block;
 }
 
-/* Full-viewport container for the layered parallax foliage */
+/* Full-viewport container for the unified WebGL2 LOD + wind canopy stage */
 .canopy-stage {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   overflow: hidden;
   pointer-events: none;
 }
 
-.foliage-layer {
-  position: absolute;
-  will-change: transform;
-  user-select: none;
-  -webkit-user-drag: none;
+.canopy-webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: block;
+  pointer-events: none;
 }
 
-/* Unified left tree zoomed ~18% further out while staying anchored to the left edge */
-.layer-left-back {
-  top: min(-2.5vh, -20px);
-  left: -4.5vw;
-  height: 78vh;
-  width: auto;
-  transform-origin: 6% 58%;
-  filter: brightness(0.54) saturate(0.92);
-  z-index: 1;
-}
-
-.layer-left-main {
-  top: min(-3.5vh, -26px);
-  left: -6vw;
-  height: 78vh;
-  width: auto;
-  transform-origin: 6% 58%;
-  z-index: 4;
-}
-
-/* Dedicated mid-left branch (only touches left border, zero top/bottom/right cuts) */
-.layer-mid-left-back {
-  top: 23vh;
-  left: -5.5vw;
-  height: 76vh;
-  width: auto;
-  transform-origin: 4% 62%;
-  filter: brightness(0.54) saturate(0.92);
-  z-index: 1;
-}
-
-.layer-mid-left-main {
-  top: 22vh;
-  left: -7vw;
-  height: 76vh;
-  width: auto;
-  transform-origin: 4% 62%;
-  z-index: 3;
-}
-
-/* Crisp 100%-opaque lower-left branch zoomed ~18% further out, anchored to bottom-left */
-.layer-bl-back {
-  bottom: min(-3.5vh, -22px);
-  left: -8.5vw;
-  height: 74vh;
-  width: auto;
-  transform-origin: 8% 92%;
-  filter: brightness(0.54) saturate(0.92);
-  z-index: 1;
-}
-
-.layer-bl-main {
-  bottom: min(-4.5vh, -28px);
-  left: -10vw;
-  height: 74vh;
-  width: auto;
-  transform-origin: 8% 92%;
-  z-index: 4;
-}
-
-/* Scale-matched top-right tree zoomed ~18% further out at identical 1:1 leaf scale */
-.layer-tr-back {
-  top: min(-4.5vh, -24px);
-  right: -28.5vw;
-  height: 66vh;
-  width: auto;
-  transform-origin: 78% 12%;
-  filter: brightness(0.56) saturate(0.92);
-  z-index: 1;
-}
-
-.layer-tr-main {
-  top: min(-6vh, -30px);
-  right: -30vw;
-  height: 66vh;
-  width: auto;
-  transform-origin: 78% 12%;
-  z-index: 4;
-}
-
-/* Locked asymmetric content stage (unchanged desktop placement, completely uncovered) */
+/* Locked asymmetric content stage in the open sky */
 main.content-stage {
   position: fixed;
   inset: 0;
@@ -163,6 +92,13 @@ main.content-stage {
   max-width: 31rem;
   text-align: left;
   will-change: transform;
+  filter: var(--copy-filter);
+  opacity: var(--copy-opacity);
+  text-shadow: var(--copy-shadow);
+  transition:
+    filter var(--focus-transition),
+    opacity var(--focus-transition),
+    text-shadow var(--focus-transition);
 }
 
 .eyebrow {
@@ -193,6 +129,95 @@ main.content-stage {
 
 .content-box p:last-child {
   margin-bottom: 0;
+}
+
+/* Floating bottom-left Wind + LOD controls */
+.canopy-controls {
+  position: fixed;
+  bottom: clamp(1rem, 2.6vh, 1.55rem);
+  left: clamp(1rem, 2.6vw, 1.75rem);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--switcher-border);
+  background: var(--switcher-bg);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    0 10px 28px rgba(2, 6, 22, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.canopy-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.16rem 0.24rem;
+  color: rgba(242, 247, 255, 0.84);
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.canopy-slider-label {
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(214, 230, 255, 0.74);
+}
+
+.canopy-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 5rem;
+  height: 0.24rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  cursor: pointer;
+}
+
+.canopy-slider:focus-visible {
+  outline: 2px solid rgba(196, 224, 255, 0.78);
+  outline-offset: 2px;
+}
+
+.canopy-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0.78rem;
+  height: 0.78rem;
+  border-radius: 50%;
+  background: #f4f8ff;
+  border: 1px solid rgba(10, 24, 62, 0.35);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.canopy-slider::-moz-range-thumb {
+  width: 0.78rem;
+  height: 0.78rem;
+  border-radius: 50%;
+  background: #f4f8ff;
+  border: 1px solid rgba(10, 24, 62, 0.35);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.canopy-slider-value {
+  min-width: 2.35rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: rgba(242, 247, 255, 0.74);
+}
+
+.canopy-control-divider {
+  width: 1px;
+  height: 1rem;
+  background: rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
 }
 
 /* Floating top-right theme switcher */
@@ -271,7 +296,9 @@ main.content-stage {
   position: absolute;
   top: calc(100% + 0.5rem);
   right: 0;
-  min-width: 14.25rem;
+  min-width: 14.5rem;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
   padding: 0.375rem;
   border-radius: 14px;
   border: 1px solid var(--switcher-border);
@@ -373,11 +400,11 @@ main.content-stage {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .foliage-layer,
   .content-box {
     will-change: auto;
   }
 
+  .content-box,
   .canopy-switcher-trigger,
   .canopy-switcher-chevron,
   .canopy-switcher-menu,
@@ -390,35 +417,32 @@ main.content-stage {
 @media (max-height: 520px) {
   main.content-stage {
     align-items: center;
-    padding: 1.5rem 2.5rem 1.5rem clamp(1.5rem, 24vw, 18rem);
+    padding: 1.5rem 2.5rem 2.75rem clamp(1.5rem, 24vw, 18rem);
   }
-}
-
-/* Tablet portrait framing */
-@media (max-width: 1024px) and (orientation: portrait) {
-  .layer-left-back { height: auto; width: 66vw; left: -22vw; }
-  .layer-left-main { height: auto; width: 66vw; left: -24vw; }
-  .layer-bl-back   { height: auto; width: 62vw; left: -30vw; }
-  .layer-bl-main   { height: auto; width: 62vw; left: -32vw; }
-  .layer-tr-back   { height: auto; width: 60vw; right: -28vw; }
-  .layer-tr-main   { height: auto; width: 60vw; right: -30vw; }
 }
 
 /* Mobile / narrow viewport framing */
 @media (max-width: 720px) {
-  .layer-left-back { height: min(60vh, 84vw); left: -30vw; }
-  .layer-left-main { height: min(60vh, 84vw); left: -32vw; }
-  .layer-mid-left-back { height: min(54vh, 76vw); top: 24vh; left: -12vw; }
-  .layer-mid-left-main { height: min(54vh, 76vw); top: 23vh; left: -14vw; }
-  .layer-bl-back   { height: min(56vh, 78vw); left: -38vw; }
-  .layer-bl-main   { height: min(56vh, 78vw); left: -40vw; }
-  .layer-tr-back   { height: min(46vh, 68vw); top: min(-4vh, -22px); right: -42vw; }
-  .layer-tr-main   { height: min(46vh, 68vw); top: min(-5vh, -26px); right: -44vw; }
   main.content-stage {
-    padding: 3rem 1.5rem 14dvh 1.5rem;
+    padding: 3rem 1.5rem max(14dvh, 5.4rem) 1.5rem;
     justify-content: center;
   }
   .content-box {
     max-width: 23rem;
+  }
+  .canopy-controls {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0.85rem;
+    max-width: calc(100vw - 1.5rem);
+    padding: 0.3rem 0.52rem;
+    gap: 0.35rem;
+  }
+  .canopy-slider {
+    width: 3.9rem;
+  }
+  .canopy-slider-value {
+    min-width: 2.1rem;
+    font-size: 0.71rem;
   }
 }
